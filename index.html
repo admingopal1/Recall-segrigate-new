@@ -82,6 +82,45 @@
         @media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; scroll-behavior: auto !important; } }
     </style>
 
+
+    <style id="responsive-layout-fix">
+      *, *::before, *::after { box-sizing: border-box; }
+      html, body { width: 100%; max-width: 100%; }
+      body { min-width: 0; }
+      body > main { min-width: 0; width: 100%; }
+      #mainAppContent {
+        width: 100% !important;
+        max-width: none !important;
+        margin-left: 0 !important;
+        margin-right: 0 !important;
+      }
+      #integratedPageHost {
+        width: 100% !important;
+        max-width: none !important;
+        margin-left: 0 !important;
+        margin-right: 0 !important;
+        padding-left: clamp(12px, 2vw, 28px) !important;
+        padding-right: clamp(12px, 2vw, 28px) !important;
+      }
+      .integrated-nav {
+        width: 100% !important;
+        max-width: none !important;
+        padding-left: clamp(12px, 2vw, 28px) !important;
+        padding-right: clamp(12px, 2vw, 28px) !important;
+      }
+      #integratedPageHost .integrated-panel { width: 100%; min-width: 0; }
+      #integratedPageHost iframe {
+        display: block;
+        width: 100% !important;
+        max-width: 100% !important;
+      }
+      @media (max-width: 767px) {
+        #mainAppContent { padding: 16px !important; }
+        #integratedPageHost { padding: 10px !important; }
+        .integrated-nav { padding: 0 10px !important; }
+      }
+    </style>
+
 </head>
 <body class="bg-[#f0f4f9] text-gray-800 flex h-screen overflow-hidden">
 
