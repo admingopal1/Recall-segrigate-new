@@ -82,63 +82,6 @@
         @media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; scroll-behavior: auto !important; } }
     </style>
 
-
-    <style id="responsive-layout-fix">
-      *, *::before, *::after { box-sizing: border-box; }
-      html, body { width: 100%; max-width: 100%; }
-      body { min-width: 0; }
-      /* Keep the sidebar and main content inside the same viewport.
-         width:100% here was adding a full viewport beside the sidebar. */
-      body > main {
-        flex: 1 1 0%;
-        min-width: 0;
-        width: auto !important;
-        max-width: 100%;
-      }
-      body > aside { flex: 0 0 16rem; min-width: 16rem; }
-      #integratedPageHost,
-      #integratedPageHost .integrated-panel,
-      #integratedPageHost iframe {
-        box-sizing: border-box;
-        min-width: 0;
-      }
-      #integratedPageHost iframe {
-        width: 100% !important;
-        max-width: 100% !important;
-      }
-      #mainAppContent {
-        width: 100% !important;
-        max-width: none !important;
-        margin-left: 0 !important;
-        margin-right: 0 !important;
-      }
-      #integratedPageHost {
-        width: 100% !important;
-        max-width: none !important;
-        margin-left: 0 !important;
-        margin-right: 0 !important;
-        padding-left: clamp(12px, 2vw, 28px) !important;
-        padding-right: clamp(12px, 2vw, 28px) !important;
-      }
-      .integrated-nav {
-        width: 100% !important;
-        max-width: none !important;
-        padding-left: clamp(12px, 2vw, 28px) !important;
-        padding-right: clamp(12px, 2vw, 28px) !important;
-      }
-      #integratedPageHost .integrated-panel { width: 100%; min-width: 0; }
-      #integratedPageHost iframe {
-        display: block;
-        width: 100% !important;
-        max-width: 100% !important;
-      }
-      @media (max-width: 767px) {
-        #mainAppContent { padding: 16px !important; }
-        #integratedPageHost { padding: 10px !important; }
-        .integrated-nav { padding: 0 10px !important; }
-      }
-    </style>
-
 </head>
 <body class="bg-[#f0f4f9] text-gray-800 flex h-screen overflow-hidden">
 
