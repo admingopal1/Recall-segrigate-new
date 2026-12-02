@@ -87,7 +87,25 @@
       *, *::before, *::after { box-sizing: border-box; }
       html, body { width: 100%; max-width: 100%; }
       body { min-width: 0; }
-      body > main { min-width: 0; width: 100%; }
+      /* Keep the sidebar and main content inside the same viewport.
+         width:100% here was adding a full viewport beside the sidebar. */
+      body > main {
+        flex: 1 1 0%;
+        min-width: 0;
+        width: auto !important;
+        max-width: 100%;
+      }
+      body > aside { flex: 0 0 16rem; min-width: 16rem; }
+      #integratedPageHost,
+      #integratedPageHost .integrated-panel,
+      #integratedPageHost iframe {
+        box-sizing: border-box;
+        min-width: 0;
+      }
+      #integratedPageHost iframe {
+        width: 100% !important;
+        max-width: 100% !important;
+      }
       #mainAppContent {
         width: 100% !important;
         max-width: none !important;
