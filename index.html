@@ -164,6 +164,12 @@
             <button onclick="showPage('settingsPage')" class="px-3 py-1.5 rounded-lg bg-slate-800 whitespace-nowrap">Settings</button>
             <button onclick="doLogout()" class="px-3 py-1.5 rounded-lg bg-red-600 whitespace-nowrap">Logout</button>
         </nav>
+<div class="integrated-nav" id="integratedNav" role="tablist" aria-label="Application sections">
+  <button type="button" role="tab" data-section="home" class="active" onclick="showIntegratedSection('home')"><i class="fa-solid fa-barcode"></i><span>Docket Scanner</span></button>
+  <button type="button" role="tab" data-section="reports" onclick="showIntegratedSection('reports')"><i class="fa-solid fa-chart-line"></i><span>Reports</span></button>
+  <button type="button" role="tab" data-section="segregation" onclick="showIntegratedSection('segregation')"><i class="fa-solid fa-boxes-stacked"></i><span>Recall Segregation</span></button>
+</div>
+
 
         <!-- TOP HEADER -->
         <header class="bg-[#1d4ed8] text-white px-8 py-3 flex flex-col lg:flex-row justify-end items-center gap-4 shadow-md">
@@ -467,21 +473,16 @@
         </div>
     <!-- INTEGRATED REPORT + RECALL SEGREGATION MODULES -->
 <style>
-  .integrated-nav { display:none !important; }
   #integratedPageHost { width:100%; max-width: 1680px; margin: 0 auto; padding: 14px 16px 14px; }
   #integratedPageHost .integrated-panel { display:none; background:#fff; border-radius:16px; overflow:hidden; min-height:0; box-shadow:0 8px 30px rgba(15,23,42,.08); }
   #integratedPageHost .integrated-panel.active { display:block; }
-  #integratedPageHost iframe { display:block; width:100%; height:calc(100vh - 28px); min-height:560px; border:0; background:#f4f7fb; }
-  .integrated-nav { max-width:1680px; margin:12px auto 0; padding:0 16px; display:flex; flex-wrap:wrap; gap:8px; }
-  .integrated-nav button { border:0; border-radius:10px; padding:10px 15px; font-weight:700; cursor:pointer; background:#e2e8f0; color:#1e293b; }
-  .integrated-nav button.active { background:#1d4ed8; color:white; }
-  @media(max-width:767px) { #integratedPageHost iframe { height:calc(100vh - 90px); min-height:520px; } }
+  #integratedPageHost iframe { display:block; width:100%; height:calc(100vh - 100px); min-height:520px; border:0; background:#f4f7fb; }
+  .integrated-nav { position:sticky; top:0; z-index:40; display:flex; gap:6px; padding:8px 16px; background:#fff; border-bottom:1px solid #e2e8f0; box-shadow:0 2px 10px rgba(15,23,42,.05); overflow-x:auto; flex-shrink:0; }
+  .integrated-nav button { display:inline-flex; align-items:center; gap:8px; border:0; border-radius:10px; padding:9px 16px; font-weight:700; font-size:14px; cursor:pointer; white-space:nowrap; background:transparent; color:#475569; transition:background .15s,color .15s; }
+  .integrated-nav button:hover { background:#f1f5f9; color:#0f172a; }
+  .integrated-nav button.active { background:#1d4ed8; color:#fff; }
+  @media(max-width:767px) { #integratedPageHost iframe { height:calc(100vh - 160px); min-height:480px; } .integrated-nav { top:0; padding:6px 10px; } }
 </style>
-<div class="integrated-nav" id="integratedNav" aria-label="Application sections">
-  <button type="button" data-section="home" class="active" onclick="showIntegratedSection('home')"><i class="fa-solid fa-barcode"></i> Docket Scanner</button>
-  <button type="button" data-section="reports" onclick="showIntegratedSection('reports')"><i class="fa-solid fa-chart-line"></i> Reports</button>
-  <button type="button" data-section="segregation" onclick="showIntegratedSection('segregation')"><i class="fa-solid fa-boxes-stacked"></i> Recall Segregation</button>
-</div>
 <div id="integratedPageHost">
   <section id="integratedReportsPanel" class="integrated-panel" aria-label="RO and Recall Dispatch Report"></section>
   <section id="integratedSegregationPanel" class="integrated-panel" aria-label="Recall Segregation Dashboard"></section>
