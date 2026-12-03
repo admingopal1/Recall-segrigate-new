@@ -172,7 +172,7 @@
 
 
         <!-- TOP HEADER -->
-        <header class="bg-[#1d4ed8] text-white px-8 py-3 flex flex-col lg:flex-row justify-end items-center gap-4 shadow-md">
+        <header id="scannerTopHeader" class="bg-[#1d4ed8] text-white px-8 py-3 flex flex-col lg:flex-row justify-end items-center gap-4 shadow-md">
             <div class="hidden items-center gap-4" id="headerBrand">
                 <div class="bg-white/10 p-3 rounded-2xl backdrop-blur-md">
                     <i class="fa-solid fa-cloud-arrow-up text-2xl text-blue-200"></i>
@@ -473,15 +473,15 @@
         </div>
     <!-- INTEGRATED REPORT + RECALL SEGREGATION MODULES -->
 <style>
-  #integratedPageHost { width:100%; max-width: 1680px; margin: 0 auto; padding: 14px 16px 14px; }
+  #integratedPageHost { display:none; flex:1 1 0; min-height:0; width:100%; max-width:1680px; margin:0 auto; padding:12px 16px; flex-direction:column; }
   #integratedPageHost .integrated-panel { display:none; background:#fff; border-radius:16px; overflow:hidden; min-height:0; box-shadow:0 8px 30px rgba(15,23,42,.08); }
-  #integratedPageHost .integrated-panel.active { display:block; }
-  #integratedPageHost iframe { display:block; width:100%; height:calc(100vh - 100px); min-height:520px; border:0; background:#f4f7fb; }
+  #integratedPageHost .integrated-panel.active { display:flex; flex:1 1 0; flex-direction:column; }
+  #integratedPageHost iframe { display:block; flex:1 1 0; width:100%; height:100%; min-height:0; border:0; background:#f4f7fb; }
   .integrated-nav { position:sticky; top:0; z-index:40; display:flex; gap:6px; padding:8px 16px; background:#fff; border-bottom:1px solid #e2e8f0; box-shadow:0 2px 10px rgba(15,23,42,.05); overflow-x:auto; flex-shrink:0; }
   .integrated-nav button { display:inline-flex; align-items:center; gap:8px; border:0; border-radius:10px; padding:9px 16px; font-weight:700; font-size:14px; cursor:pointer; white-space:nowrap; background:transparent; color:#475569; transition:background .15s,color .15s; }
   .integrated-nav button:hover { background:#f1f5f9; color:#0f172a; }
   .integrated-nav button.active { background:#1d4ed8; color:#fff; }
-  @media(max-width:767px) { #integratedPageHost iframe { height:calc(100vh - 160px); min-height:480px; } .integrated-nav { top:0; padding:6px 10px; } }
+  @media(max-width:767px) { #integratedPageHost { padding:8px; } .integrated-nav { top:0; padding:6px 10px; } }
 </style>
 <div id="integratedPageHost">
   <section id="integratedReportsPanel" class="integrated-panel" aria-label="RO and Recall Dispatch Report"></section>
@@ -1081,7 +1081,12 @@
     frame.loading = 'lazy';
     frame.referrerPolicy = 'strict-origin-when-cross-origin';
     if (section === 'segregation') frame.allow = 'camera; microphone';
-    frame.srcdoc = decodeUtf8(section === 'reports' ? reportSource : segregationSource);
+    var src = decodeUtf8(section === 'reports' ? reportSource : segregationSource);
+    // inside the tab: "Back" goes to the Docket Scanner tab, login redirects/logout act on the whole window
+    src = src.split('href="index.html"').join('href="#" onclick="parent.showIntegratedSection(\'home\');return false;"');
+    src = src.split("location.href='login.html'").join("top.location.href='login.html'");
+    src = src.split("location.replace('login.html").join("top.location.replace('login.html");
+    frame.srcdoc = src;
     panel.appendChild(frame);
     loaded[section] = true;
   }
@@ -1092,6 +1097,8 @@
     const nav = document.getElementById('integratedNav');
     if (!['home','reports','segregation'].includes(section)) section = 'home';
     main.style.display = section === 'home' ? '' : 'none';
+    var hdr = document.getElementById('scannerTopHeader'); if (hdr) hdr.style.display = section === 'home' ? '' : 'none';
+    var host = document.getElementById('integratedPageHost'); if (host) host.style.display = section === 'home' ? 'none' : 'flex';
     reports.classList.toggle('active', section === 'reports');
     segregation.classList.toggle('active', section === 'segregation');
     nav.querySelectorAll('button[data-section]').forEach(button => button.classList.toggle('active', button.dataset.section === section));
